@@ -14,7 +14,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#f4f5f7,#0b0c0f);--box:light-dark(#fcfcfd,#101115);--band:light-dark(#f1f2f5,#15171c);--surf:light-dark(#fff,#181a20);
 --ink:light-dark(#121318,#eceef2);--mut:light-dark(#5d6271,#8f95a3);--faint:light-dark(#9aa0ad,#5a606d);
---line:light-dark(#e3e5ea,#22252d);--acc:light-dark(#2a6fd6,#5c9cf0);--accink:light-dark(#fff,#0b0c0f);
+--line:light-dark(#e3e5ea,#22252d);--acc:light-dark(#c8322a,#ff6b5e);--grn:light-dark(#2f8a57,#4cc47e);--accink:light-dark(#fff,#0b0c0f);
 --dot:light-dark(#1213181c,#eceef214);--ease:cubic-bezier(.16,1,.3,1);--mono:'Geist Mono',ui-monospace,monospace;
 --pxs:color-mix(in srgb,var(--acc) 55%,transparent);--pxf:color-mix(in srgb,var(--acc) 20%,transparent)}
 *{box-sizing:border-box;min-width:0}
@@ -49,9 +49,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 <canvas class="px" id="px" aria-hidden="true"></canvas>
 <style>
 /* header row sitting on the pixel banner */
-.top{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 20px}
+.top{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:28px 20px 18px}
 .top .l,.top .r{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.mark{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:light-dark(#121318,#0b0c0f);color:var(--acc);font:600 14px var(--mono);border:1px solid light-dark(#121318,#2a2e38);margin-right:4px;text-decoration:none}
+.mark{position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:light-dark(#121318,#0b0c0f);color:var(--acc);font:600 14px var(--mono);border:1px solid light-dark(#121318,#2a2e38);margin-right:4px;text-decoration:none}
 .chip{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px;border-radius:999px;font-size:13px;font-weight:500;text-decoration:none;color:light-dark(#121318,#eceef2);
   background:light-dark(#ffffffe6,#15171ce6);border:1px solid light-dark(#ffffff,#2a2e38);box-shadow:0 2px 10px -4px #0006;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);white-space:nowrap}
 .chip.acc{color:var(--acc)}
@@ -59,16 +59,20 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 .ib{width:34px;height:34px;padding:0;justify-content:center;border-radius:10px}
 .ib .ti{font-size:17px}
 a.chip{transition:transform .25s steps(3),box-shadow .25s steps(3)}
-a.chip:hover{transform:translate(-2px,-2px);box-shadow:2px 2px 0 var(--acc)}
+a.chip:hover{transform:translate(-2px,-2px);box-shadow:2px 2px 0 var(--grn)}
+.ht{position:relative}
 .gh{position:relative;gap:7px;padding:0 12px 0 10px;height:34px;font:600 13px var(--mono)}
 .gh .gc{font-variant-numeric:tabular-nums}
 /* username in a rounded bubble on hover */
-.gh .tip{position:absolute;top:calc(100% + 10px);right:0;white-space:nowrap;font:500 12.5px var(--mono);color:light-dark(#121318,#eceef2);
+.ht .tip{position:absolute;top:calc(100% + 10px);right:0;white-space:nowrap;font:500 12.5px var(--mono);color:light-dark(#121318,#eceef2);
   background:light-dark(#fff,#181a20);border:1px solid light-dark(#e3e5ea,#2a2e38);border-radius:14px;padding:7px 12px;box-shadow:0 10px 24px -10px #0008;
   opacity:0;transform:translateY(-4px) scale(.96);transform-origin:top right;transition:opacity .2s,transform .3s var(--ease);pointer-events:none}
-.gh .tip::before{content:'';position:absolute;top:-6px;right:18px;width:10px;height:10px;background:inherit;border-left:1px solid light-dark(#e3e5ea,#2a2e38);border-top:1px solid light-dark(#e3e5ea,#2a2e38);transform:rotate(45deg);border-top-left-radius:3px}
-.gh:hover .tip,.gh:focus-visible .tip{opacity:1;transform:none}
+.ht .tip::before{content:'';position:absolute;top:-6px;right:18px;width:10px;height:10px;background:inherit;border-left:1px solid light-dark(#e3e5ea,#2a2e38);border-top:1px solid light-dark(#e3e5ea,#2a2e38);transform:rotate(45deg);border-top-left-radius:3px}
+.ht:hover .tip,.ht:focus-visible .tip{opacity:1;transform:none}
 .chip svg{flex:none}
+.mark::after{content:'';position:absolute;left:21px;top:-9px;width:4px;height:4px;background:#d63a32;
+  box-shadow:4px 0 #d63a32,8px 0 #d63a32,12px 0 #d63a32,4px -4px #d63a32,8px -4px #d63a32,12px -4px #d63a32,16px -4px #d63a32,12px -8px #d63a32,16px -8px #d63a32,20px -4px #fff,20px -8px #fff,24px -4px #fff,
+  -4px 4px #fff,0 4px #fff,4px 4px #fff,8px 4px #fff,12px 4px #fff,16px 4px #fff}
 @media(max-width:640px){.top .hide{display:none}}
 
 @media(max-width:420px){.top .role{display:none}}
@@ -78,10 +82,10 @@ a.chip:hover{transform:translate(-2px,-2px);box-shadow:2px 2px 0 var(--acc)}
     <a class="mark" href="#top" aria-label="Taksh Sehrawat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 0 90 90" width="26" height="26" shape-rendering="crispEdges" aria-hidden="true"><rect x="1.0" y="1.0" width="8" height="8" fill="#5a9af0"/><rect x="11.0" y="1.0" width="8" height="8" fill="#3b7bd4"/><rect x="11.0" y="11.0" width="8" height="8" fill="#5a9af0"/><rect x="21.0" y="1.0" width="8" height="8" fill="#5a9af0"/><rect x="21.0" y="11.0" width="8" height="8" fill="#3b7bd4"/><rect x="31.0" y="1.0" width="8" height="8" fill="#3b7bd4"/><rect x="31.0" y="11.0" width="8" height="8" fill="#5a9af0"/><rect x="41.0" y="1.0" width="8" height="8" fill="#5a9af0"/><rect x="41.0" y="11.0" width="8" height="8" fill="#3b7bd4"/><rect x="51.0" y="1.0" width="8" height="8" fill="#3b7bd4"/><rect x="51.0" y="11.0" width="8" height="8" fill="#5a9af0"/><rect x="61.0" y="1.0" width="8" height="8" fill="#5a9af0"/><rect x="61.0" y="11.0" width="8" height="8" fill="#3b7bd4"/><rect x="71.0" y="1.0" width="8" height="8" fill="#3b7bd4"/><rect x="31.0" y="21.0" width="8" height="8" fill="#3b7bd4"/><rect x="41.0" y="21.0" width="8" height="8" fill="#22508f"/><rect x="31.0" y="31.0" width="8" height="8" fill="#22508f"/><rect x="41.0" y="31.0" width="8" height="8" fill="#3b7bd4"/><rect x="31.0" y="41.0" width="8" height="8" fill="#3b7bd4"/><rect x="41.0" y="41.0" width="8" height="8" fill="#22508f"/><rect x="31.0" y="51.0" width="8" height="8" fill="#22508f"/><rect x="41.0" y="51.0" width="8" height="8" fill="#3b7bd4"/><rect x="31.0" y="61.0" width="8" height="8" fill="#22508f"/><rect x="41.0" y="61.0" width="8" height="8" fill="#3b7bd4"/><rect x="41.0" y="81.0" width="8" height="8" fill="#e0773a"/></svg></a>
   </div>
   <div class="r">
-    <a class="chip gh" href="https://github.com/Taksh254" aria-label="GitHub, Taksh254, 152 contributions in the last year"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/></svg><span class="gc" id="gcount">152</span><span class="tip" aria-hidden="true">@Taksh254</span></a>
-    <a class="chip ib" href="https://x.com/TSehrawat49611" aria-label="X"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg></a>
-    <a class="chip ib" href="https://drive.google.com/file/d/1PcdM8ZBmhitoYF5eTo-EAGYa6Ainu0AE/view" aria-label="Résumé"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/><path d="M9 13h6"/><path d="M9 17h6"/></svg></a>
-    <a class="chip ib" href="mailto:takshsehrawat08@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z"/><path d="M3 7l9 6l9 -6"/></svg></a>
+    <a class="chip gh ht" href="https://github.com/Taksh254" aria-label="GitHub, Taksh254, 152 contributions in the last year"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/></svg><span class="gc" id="gcount">152</span><span class="tip" aria-hidden="true">@Taksh254</span></a>
+    <a class="chip ib ht" href="https://x.com/TSehrawat49611" aria-label="X, @TSehrawat49611"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg><span class="tip" aria-hidden="true">@TSehrawat49611</span></a>
+    <a class="chip ib ht" href="https://drive.google.com/file/d/1PcdM8ZBmhitoYF5eTo-EAGYa6Ainu0AE/view" aria-label="Resume, View resume (PDF)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/><path d="M9 13h6"/><path d="M9 17h6"/></svg><span class="tip" aria-hidden="true">View resume (PDF)</span></a>
+    <a class="chip ib ht" href="mailto:takshsehrawat08@gmail.com" aria-label="Email, takshsehrawat08@gmail.com"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z"/><path d="M3 7l9 6l9 -6"/></svg><span class="tip" aria-hidden="true">takshsehrawat08@gmail.com</span></a>
   </div>
 </header>
 
@@ -94,11 +98,15 @@ a.chip:hover{transform:translate(-2px,-2px);box-shadow:2px 2px 0 var(--acc)}
 .who .ti{font-size:16px;vertical-align:-2px;margin-right:4px}
 .hero h1{font-size:19px;font-weight:600;margin-top:14px}
 .caret{display:inline-block;width:.5em;height:.95em;margin-left:3px;background:var(--acc);vertical-align:-.12em;animation:blink 1.1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
+@keyframes blink{50%{background:var(--grn)}}
 .hero p{color:var(--mut);margin:6px 0 0;max-width:62ch}
 .av{display:inline-flex;align-items:center;gap:9px;margin-top:16px;font:400 12.5px var(--mono);color:var(--mut)}
 .av i{width:7px;height:7px;background:#1fb57a;animation:pulse 1.6s steps(3) infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #1fb57a66}100%{box-shadow:0 0 0 6px #1fb57a00}}
+.xm{display:inline-flex;align-items:center;gap:12px;margin-top:12px;font:400 12.5px var(--mono);color:var(--mut)}
+.tree{position:relative;width:3px;height:3px;background:#f0c24a;margin:0 8px 9px;box-shadow:
+  0 3px var(--grn),-3px 6px var(--grn),0 6px var(--grn),3px 6px var(--grn),-3px 9px var(--grn),0 9px #d63a32,3px 9px var(--grn),
+  -6px 12px var(--grn),-3px 12px var(--grn),0 12px var(--grn),3px 12px #f0c24a,6px 12px var(--grn),0 15px #8a5a35}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .btn{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 15px;border-radius:999px;font-size:13.5px;font-weight:500;text-decoration:none;border:1px solid var(--line);background:var(--surf);transition:transform .25s steps(3),box-shadow .25s steps(3),background .3s,color .3s}
 .btn .ti{font-size:16px;color:var(--mut)}
@@ -110,13 +118,14 @@ a.chip:hover{transform:translate(-2px,-2px);box-shadow:2px 2px 0 var(--acc)}
 .sec{border-top:1px solid var(--line)}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 24px;background:var(--band);border-bottom:1px solid var(--line)}
 .hd h2{font-size:17px}
-.stair{width:5px;height:5px;background:var(--acc);box-shadow:7px 0 var(--acc),14px 0 var(--pxs),21px 0 var(--pxs),28px 0 var(--pxf),42px 0 var(--pxf);margin-right:42px}
+.stair{width:5px;height:5px;background:var(--acc);box-shadow:7px 0 var(--grn),14px 0 var(--acc),21px 0 var(--grn),28px 0 var(--pxs),42px 0 var(--pxf);margin-right:42px}
 </style>
 <section class="hero pad">
   <div class="who rv"><b>Taksh Sehrawat</b><span class="sep" aria-hidden="true"></span><span><i class="ti ti-map-pin" aria-hidden="true"></i>Delhi, India</span></div>
-  <h1 class="rv">I build web apps end to end.<span class="caret" aria-hidden="true"></span></h1>
+  <h1 class="rv">I build web apps end to end.</h1>
   <p class="rv">React and Next.js frontends, NestJS and PostgreSQL backends, and AI that runs on your own machine. CS student at IILM University.</p>
   <div class="av rv"><i aria-hidden="true"></i>Open to frontend, full-stack and AI internships</div>
+  <div class="xm rv"><span class="tree" aria-hidden="true"></span>Happy holidays from Delhi. Merry Christmas!</div>
 </section>
 
 <style>
@@ -125,6 +134,7 @@ a.chip:hover{transform:translate(-2px,-2px);box-shadow:2px 2px 0 var(--acc)}
 .grid>.cell:nth-child(odd){border-right:1px solid var(--line)}
 .cell::before{content:'';position:absolute;inset:0;opacity:0;pointer-events:none;background:repeating-conic-gradient(var(--pxf) 0 25%,transparent 0 50%) 0 0/10px 10px;-webkit-mask:linear-gradient(160deg,#000,transparent 60%);mask:linear-gradient(160deg,#000,transparent 60%);transition:opacity .35s steps(4)}
 a.cell:hover::before{opacity:1}
+.cg a.cell:hover .ic{color:var(--grn)}
 .th{position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--band);transition:transform .5s var(--ease)}
 a.cell:hover .th{transform:translateY(-3px)}
 .th img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
@@ -163,7 +173,7 @@ a.cell:hover h3 .ti{color:var(--acc);transform:translate(2px,-2px)}
 .file .ti{font-size:16px;color:var(--faint);transition:color .3s,transform .4s var(--ease)}
 a.file:hover{background:var(--band)}
 a.file:hover .ti{color:var(--acc);transform:translate(2px,-2px)}
-a.file:hover::after{background:var(--acc)}
+a.file:hover::after{background:var(--grn)}
 .peek{position:fixed;left:0;top:0;z-index:20;width:290px;border-radius:10px;overflow:hidden;pointer-events:none;opacity:0;scale:.9;transition:opacity .25s,scale .35s var(--ease);border:1px solid var(--line);box-shadow:0 24px 50px -20px #000a;background:var(--band)}
 .peek.on{opacity:1;scale:1}
 .peek .shot{position:relative;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line)}
@@ -237,8 +247,8 @@ a.file:hover::after{background:var(--acc)}
 .tb .k{font:400 13px var(--mono);color:var(--mut)}
 .tb ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .tb li{display:inline-flex;align-items:center;gap:8px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surf);font-size:13.5px;transition:transform .25s steps(3),box-shadow .25s steps(3)}
-.tb li::before{content:'';width:4px;height:4px;background:var(--acc);box-shadow:4px 4px var(--pxs)}
-.tb li:hover{transform:translate(-2px,-2px);box-shadow:2px 2px 0 var(--acc)}
+.tb li::before{content:'';width:4px;height:4px;background:var(--grn);box-shadow:4px 4px var(--acc)}
+.tb li:hover{transform:translate(-2px,-2px);box-shadow:2px 2px 0 var(--grn)}
 @media(max-width:560px){.tb .tr{grid-template-columns:1fr;gap:8px}}
 </style>
 <section class="sec" id="stack">
@@ -268,7 +278,7 @@ a.file:hover::after{background:var(--acc)}
     <div class="cell rv"><span class="ic"><i class="ti ti-mail" aria-hidden="true"></i></span><div><b>Email</b><small><a href="mailto:takshsehrawat08@gmail.com" style="text-decoration:none">takshsehrawat08@gmail.com</a></small><span id="copied" role="status"></span></div><button id="cp" type="button">Copy</button></div>
     <a class="cell rv" href="https://github.com/Taksh254"><span class="ic"><i class="ti ti-brand-github" aria-hidden="true"></i></span><div><b>GitHub</b><small>Taksh254</small></div></a>
     <a class="cell rv" href="https://x.com/TSehrawat49611"><span class="ic"><i class="ti ti-brand-x" aria-hidden="true"></i></span><div><b>X</b><small>@TSehrawat49611</small></div></a>
-    <a class="cell rv" href="https://drive.google.com/file/d/1PcdM8ZBmhitoYF5eTo-EAGYa6Ainu0AE/view"><span class="ic"><i class="ti ti-file-text" aria-hidden="true"></i></span><div><b>Résumé</b><small>View PDF</small></div></a>
+    <a class="cell rv" href="https://drive.google.com/file/d/1PcdM8ZBmhitoYF5eTo-EAGYa6Ainu0AE/view"><span class="ic"><i class="ti ti-file-text" aria-hidden="true"></i></span><div><b>Resume</b><small>View PDF</small></div></a>
   </div>
   <div class="ftw"><canvas class="px2" id="px2" aria-hidden="true"></canvas><div class="ft"><span>© 2026 Taksh Sehrawat</span><span>Built in Delhi</span></div></div>
 </section>
@@ -280,7 +290,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.rv').forEach(x=>io.observe(x));
 
 /* pixel palette */
-function pal(){return dark.matches?{d:'#1c3866',m:'#3b7bd4',a:'#5a9af0',l:'#94c1ff',w:'#e0773a',wl:'#f0a070',o:'#c0652f',om:'#9a6a4c'}:{d:'#22508f',m:'#2f74d6',a:'#5a9af0',l:'#a8cbff',w:'#e0702e',wl:'#f2a273',o:'#c0612c',om:'#d39a76'}}
+function pal(){return dark.matches?{d:'#5f8fc0',m:'#a9cdef',a:'#d6e9fb',l:'#ffffff',w:'#ff5a52',wl:'#4cc47e',o:'#f0c24a',om:'#c99a32',snow:'#ffffff',g1:'#1f6b42',g2:'#2f9a5e',g3:'#56cf88'}:{d:'#4f82b8',m:'#86b2dd',a:'#b5d1ee',l:'#e2eefa',w:'#d63a32',wl:'#2f8a57',o:'#d9a321',om:'#c4922a',snow:'#8fb0d3',g1:'#1d6a40',g2:'#2f8a57',g3:'#4cb87a'}}
 
 /* pixel banners: one drips from the top of the column, one rises behind the footer */
 function banner(cv,up){
@@ -299,8 +309,9 @@ function banner(cv,up){
         let keep=y<2?(chk?.95:.35):t<.7?.94:t<.88?(chk?.9:.45):(chk?.75:.2);
         if(Math.random()>keep)continue;
         const r=Math.random();let k;
-        if(drip>2&&last<2&&r<.6)k=last?'w':'wl';
-        else if(t>.55&&r<.035)k='w';
+        if(drip>2&&last<2&&r<.75)k=(x+y)%2?'w':'wl';
+        else if(Math.abs(y-(edge*.55+Math.sin(x*.16+ph[0])*edge*.18))<2.6){k=r<.07?'w':r<.13?'o':(x+y)%3===0?'g3':(x+y)%2?'g2':'g1'}
+        else if(t>.55&&r<.035)k=r<.017?'w':'wl';
         else if(y<2)k=chk?'d':'m';
         else k=chk?(r<.65?'m':'d'):(r<.6?'a':r<.9?'m':'l');
         cells.push({x:x*C,y:up?H-(y+1)*C:y*C,dep:Math.min(1,y/rows*1.3),k,a:.8+Math.random()*.2,p:Math.random()*6.28})}}}
@@ -313,8 +324,8 @@ function banner(cv,up){
       if(hot){q.vx+=pvx*hot*.55;q.vy+=pvy*hot*.35}
       q.vx=(q.vx-q.ox*.05)*.94;q.vy=(q.vy-q.oy*.05)*.94;q.ox+=q.vx;q.oy+=q.vy;
       const sw=Math.max(0,1-Math.abs(q.x-sweep+q.y*.6)/60),disp=Math.min(1,Math.hypot(q.ox,q.oy)/40);
-      c.globalAlpha=Math.min(1,q.a*(RM?1:.9+.1*Math.sin(t*.0025+q.p))+sw*.35+disp*.12);
-      c.fillStyle=disp>.45?P.o:disp>.08?P.om:P[q.k];
+      const lit=q.k==='w'||q.k==='wl';c.globalAlpha=Math.min(1,q.a*(RM?1:lit?.55+.45*Math.sin(t*.006+q.p*3):.9+.1*Math.sin(t*.0025+q.p))+sw*.35);
+      c.fillStyle=P[q.k];
       c.fillRect(Math.round(hx/C)*C,Math.round(hy/C)*C,C-G,C-G)}
     c.globalAlpha=1}
   function loop(t){if(vis&&t-last>30){last=t;draw(t)}requestAnimationFrame(loop)}
@@ -326,19 +337,21 @@ function banner(cv,up){
 banner(document.getElementById('px'),false);
 banner(document.getElementById('px2'),true);
 
-/* a few pixel drops falling from top to bottom in the background, outside the column */
-if(!RM){const cv=document.getElementById('rain'),c=cv.getContext('2d'),D=Math.min(devicePixelRatio||1,2),S=5;
-  let W,H,drops=[],P=pal(),last=0;
+/* pixel snow drifting down in the background, outside the column */
+if(!RM){const cv=document.getElementById('rain'),c=cv.getContext('2d'),D=Math.min(devicePixelRatio||1,2);
+  let W,H,flakes=[],P=pal(),last=0;
   const size=()=>{W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;c.setTransform(D,0,0,D,0,0)};
-  const spawn=()=>({x:(Math.random()*W/S|0)*S,y:-Math.random()*H*.6,v:1.2+Math.random()*3,len:3+(Math.random()*8|0),k:Math.random()<.12?'w':Math.random()<.5?'a':'m',a:.18+Math.random()*.3});
+  const spawn=top=>({x:Math.random()*W,y:top?-10:Math.random()*H,s:Math.random()<.25?6:Math.random()<.5?4:3,v:.35+Math.random()*.9,ph:Math.random()*6.28,sw:.3+Math.random()*.8,a:.35+Math.random()*.55});
   size();addEventListener('resize',size);dark.addEventListener('change',()=>P=pal());
-  const target=()=>Math.round(W*H/90000);
+  const target=()=>Math.round(W*H/16000);
   function loop(t){const dt=Math.min(3,(t-last)/16.7||1);last=t;
     if(!document.hidden){c.clearRect(0,0,W,H);
-      while(drops.length<target())drops.push(spawn());
-      for(let i=drops.length-1;i>=0;i--){const d=drops[i];d.y+=d.v*dt;const head=Math.floor(d.y/S)*S;
-        for(let j=0;j<d.len;j++){c.globalAlpha=d.a*(1-j/d.len);c.fillStyle=j===0?P.l:P[d.k];c.fillRect(d.x,head-j*S,S-1,S-1)}
-        if(head-d.len*S>H)drops.splice(i,1)}
+      while(flakes.length<target())flakes.push(spawn(flakes.length>0));
+      c.fillStyle=P.snow;
+      for(let i=flakes.length-1;i>=0;i--){const f=flakes[i];f.y+=f.v*dt;const x=f.x+Math.sin(t*.0012*f.sw+f.ph)*14;
+        c.globalAlpha=f.a;c.fillRect(Math.round(x/2)*2,Math.round(f.y/2)*2,f.s,f.s);
+        if(f.s===6){c.globalAlpha=f.a*.5;c.fillRect(Math.round(x/2)*2-3,Math.round(f.y/2)*2+1,12,4);c.fillRect(Math.round(x/2)*2+1,Math.round(f.y/2)*2-3,4,12)}
+        if(f.y>H+12)flakes[i]=spawn(true)}
       c.globalAlpha=1}
     requestAnimationFrame(loop)}
   requestAnimationFrame(loop)}
