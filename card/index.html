@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taksh Sehrawat, Developer</title>
+<meta name="description" content="Taksh Sehrawat's visiting card: email, website, GitHub, X and resume.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.tsehrawat.in/card">
+<meta property="og:title" content="Taksh Sehrawat, Developer">
+<meta property="og:description" content="Web apps end to end: React and Next.js frontends, NestJS backends and local-first AI.">
+<meta property="og:image" content="https://www.tsehrawat.in/card.png?v=2">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Visiting card for Taksh Sehrawat">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5f7,#0b0c0f);--box:light-dark(#fcfcfd,#101115);--band:light-dark(#f1f2f5,#15171c);--surf:light-dark(#fff,#181a20);
+--ink:light-dark(#121318,#eceef2);--mut:light-dark(#5d6271,#8f95a3);--faint:light-dark(#9aa0ad,#5a606d);
+--line:light-dark(#e3e5ea,#22252d);--acc:light-dark(#c8322a,#ff6b5e);--grn:light-dark(#2f8a57,#4cc47e);--accink:light-dark(#fff,#0b0c0f);
+--dot:light-dark(#1213181c,#eceef214);--ease:cubic-bezier(.16,1,.3,1);--mono:'Geist Mono',ui-monospace,monospace;
+--pxs:color-mix(in srgb,var(--acc) 55%,transparent);--pxf:color-mix(in srgb,var(--acc) 20%,transparent)}
+*{box-sizing:border-box;margin:0}
+body{min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:16px;padding:20px 16px;grid-template-columns:minmax(0,480px);background:radial-gradient(var(--dot) 1px,transparent 1.3px) 0 0/22px 22px,var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.rain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.card{position:relative;width:100%;background:var(--box);border:1px solid var(--line);border-radius:30px;overflow:clip;padding:158px 24px 18px;box-shadow:0 30px 60px -30px #0007}
+.px{position:absolute;left:0;top:0;width:100%;height:170px;pointer-events:none}
+.logo{position:relative;display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:#0b0c0f}.logo svg{width:40px;height:40px}
+h1{font-weight:600;font-size:34px;line-height:1.1;letter-spacing:-.025em;margin-top:14px}.role{font-size:17px;color:var(--mut);margin-top:4px}
+ul{list-style:none;padding:0;margin-top:16px;display:grid;grid-template-columns:1.25fr 1fr;gap:0 10px}li:first-child{grid-column:1/-1}
+li>*{display:flex;align-items:center;gap:12px;min-height:58px;text-decoration:none}li svg{flex:none;width:20px;height:20px;color:var(--acc)}
+li b{display:block;font-weight:600;font-size:15px;line-height:1.3}li small{display:block;font-size:14px;line-height:1.35;color:var(--mut);overflow-wrap:anywhere}
+li a:hover small{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.go{position:relative;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.go a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--box);border:1px solid var(--line)}
+.go a:first-child{background:var(--acc);border-color:var(--acc);color:var(--accink)}.go a:active{transform:translateY(1px)}
+</style>
+</head>
+<body>
+<canvas class="rain" id="rain" aria-hidden="true"></canvas>
+<main class="card">
+  <canvas class="px" id="px" aria-hidden="true"></canvas>
+  <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 0 90 90" width="26" height="26" shape-rendering="crispEdges" aria-hidden="true"><rect x="1.0" y="1.0" width="8" height="8" fill="#5a9af0"/><rect x="11.0" y="1.0" width="8" height="8" fill="#3b7bd4"/><rect x="11.0" y="11.0" width="8" height="8" fill="#5a9af0"/><rect x="21.0" y="1.0" width="8" height="8" fill="#5a9af0"/><rect x="21.0" y="11.0" width="8" height="8" fill="#3b7bd4"/><rect x="31.0" y="1.0" width="8" height="8" fill="#3b7bd4"/><rect x="31.0" y="11.0" width="8" height="8" fill="#5a9af0"/><rect x="41.0" y="1.0" width="8" height="8" fill="#5a9af0"/><rect x="41.0" y="11.0" width="8" height="8" fill="#3b7bd4"/><rect x="51.0" y="1.0" width="8" height="8" fill="#3b7bd4"/><rect x="51.0" y="11.0" width="8" height="8" fill="#5a9af0"/><rect x="61.0" y="1.0" width="8" height="8" fill="#5a9af0"/><rect x="61.0" y="11.0" width="8" height="8" fill="#3b7bd4"/><rect x="71.0" y="1.0" width="8" height="8" fill="#3b7bd4"/><rect x="31.0" y="21.0" width="8" height="8" fill="#3b7bd4"/><rect x="41.0" y="21.0" width="8" height="8" fill="#22508f"/><rect x="31.0" y="31.0" width="8" height="8" fill="#22508f"/><rect x="41.0" y="31.0" width="8" height="8" fill="#3b7bd4"/><rect x="31.0" y="41.0" width="8" height="8" fill="#3b7bd4"/><rect x="41.0" y="41.0" width="8" height="8" fill="#22508f"/><rect x="31.0" y="51.0" width="8" height="8" fill="#22508f"/><rect x="41.0" y="51.0" width="8" height="8" fill="#3b7bd4"/><rect x="31.0" y="61.0" width="8" height="8" fill="#22508f"/><rect x="41.0" y="61.0" width="8" height="8" fill="#3b7bd4"/><rect x="41.0" y="81.0" width="8" height="8" fill="#e0773a"/></svg></div>
+  <h1>Taksh Sehrawat</h1>
+  <p class="role">Developer</p>
+  <ul>
+    <li><a href="mailto:takshsehrwat08@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10"/><path d="M3 7l9 6l9 -6"/></svg><span><b>Email</b><small>takshsehrwat08@gmail.com</small></span></a></li>
+    <li><a href="https://www.tsehrawat.in/"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /> <path d="M3.6 9h16.8" /> <path d="M3.6 15h16.8" /> <path d="M11.5 3a17 17 0 0 0 0 18" /> <path d="M12.5 3a17 17 0 0 1 0 18" /></svg><span><b>Website</b><small>tsehrawat.in</small></span></a></li>
+    <li><a href="https://github.com/Taksh254" target=_blank rel=noopener><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" /></svg><span><b>GitHub</b><small>Taksh254</small></span></a></li>
+    <li><a href="https://x.com/TSehrawat49611" target=_blank rel=noopener><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M4 4l11.733 16h4.267l-11.733 -16l-4.267 0" /> <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" /></svg><span><b>X</b><small>TSehrawat49611</small></span></a></li>
+    <li><a href="https://drive.google.com/file/d/1PcdM8ZBmhitoYF5eTo-EAGYa6Ainu0AE/view" target=_blank rel=noopener><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M14 3v4a1 1 0 0 0 1 1h4" /> <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" /> <path d="M9 9l1 0" /> <path d="M9 13l6 0" /> <path d="M9 17l6 0" /></svg><span><b>Resume</b><small>View PDF</small></span></a></li>
+    <li><div><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /> <path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0" /></svg><span><b>Location</b><small>Delhi, India</small></span></div></li>
+  </ul>
+</main>
+<div class="go">
+  <a data-share href="https://wa.me/?text=https%3A%2F%2Fwww.tsehrawat.in%2Fcard" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M8 9h-1a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-8a2 2 0 0 0 -2 -2h-1" /> <path d="M12 14v-11" /> <path d="M9 6l3 -3l3 3" /></svg>Share</a>
+  <a href="/contact.vcf"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" /> <path d="M16 19h6" /> <path d="M19 16v6" /> <path d="M6 21v-2a4 4 0 0 1 4 -4h4" /></svg>Save contact</a>
+</div>
+<script>{
+/* same icicles and snow as the homepage */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,dark=matchMedia('(prefers-color-scheme: dark)');
+/* pixel palette */
+function pal(){return dark.matches?{d:'#5f8fc0',m:'#a9cdef',a:'#d6e9fb',l:'#ffffff',w:'#ff5a52',wl:'#4cc47e',o:'#f0c24a',om:'#c99a32',snow:'#ffffff',g1:'#1f6b42',g2:'#2f9a5e',g3:'#56cf88'}:{d:'#4f82b8',m:'#86b2dd',a:'#b5d1ee',l:'#e2eefa',w:'#d63a32',wl:'#2f8a57',o:'#d9a321',om:'#c4922a',snow:'#8fb0d3',g1:'#1d6a40',g2:'#2f8a57',g3:'#4cb87a'}}
+
+/* pixel banners: one drips from the top of the column, one rises behind the footer */
+function banner(cv,up){
+  const c=cv.getContext('2d'),D=Math.min(devicePixelRatio||1,2),C=6,G=2;
+  let W,H,cells=[],P=pal(),mx=-1e4,my=-1e4,pvx=0,pvy=0,last=0,vis=true;
+  /* a solid mass of pixels with a checker texture, a jagged lower edge and icicle drips with orange tips */
+  function build(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*D;cv.height=H*D;c.setTransform(D,0,0,D,0,0);
+    const cols=Math.ceil(W/C),rows=Math.ceil(H/C);cells=[];
+    const ph=[Math.random()*9,Math.random()*9];
+    const ice=[...Array(Math.max(5,cols/8|0))].map(()=>({c:Math.random()*cols,w:3+Math.random()*9,d:rows*(.18+Math.random()*.42)}));
+    for(let x=0;x<cols;x++){
+      let edge=rows*(.4+Math.sin(x*.07+ph[0])*.08+Math.sin(x*.19+ph[1])*.04)+(Math.random()*3|0)-1;
+      let drip=0;for(const k of ice){const f=1-Math.abs(x-k.c)/k.w;if(f>0)drip=Math.max(drip,Math.round(k.d*Math.pow(f,1.6)/2)*2)}
+      const len=Math.round(edge+drip);
+      for(let y=0;y<=len;y++){const t=y/len,chk=(x+y)&1,last=len-y;
+        let keep=y<2?(chk?.95:.35):t<.7?.94:t<.88?(chk?.9:.45):(chk?.75:.2);
+        if(Math.random()>keep)continue;
+        const r=Math.random();let k;
+        if(drip>2&&last<2&&r<.75)k=(x+y)%2?'w':'wl';
+        else if(Math.abs(y-(edge*.55+Math.sin(x*.16+ph[0])*edge*.18))<2.6){k=r<.07?'w':r<.13?'o':(x+y)%3===0?'g3':(x+y)%2?'g2':'g1'}
+        else if(t>.55&&r<.035)k=r<.017?'w':'wl';
+        else if(y<2)k=chk?'d':'m';
+        else k=chk?(r<.65?'m':'d'):(r<.6?'a':r<.9?'m':'l');
+        cells.push({x:x*C,y:up?H-(y+1)*C:y*C,dep:Math.min(1,y/rows*1.3),k,a:.8+Math.random()*.2,p:Math.random()*6.28})}}}
+  /* the hanging pixels sway gently, more at their tips. The cursor sweeps pixels along the way it moves (move right and they stream to the right),
+     they glow orange while out of place, then swing back and forth a little as they settle */
+  function draw(t){c.clearRect(0,0,W,H);const sweep=((t*.00012)%1.4-.2)*W,R=95;
+    pvx*=.85;pvy*=.85;
+    for(const q of cells){q.ox=q.ox||0;q.oy=q.oy||0;q.vx=q.vx||0;q.vy=q.vy||0;
+      const sway=RM?0:Math.sin(t*.0011+q.x*.004)*q.dep*q.dep*7,hx=q.x+q.ox+sway,hy=q.y+q.oy,d=Math.hypot(hx-mx,hy-my),hot=d<R?(1-d/R):0;
+      if(hot){q.vx+=pvx*hot*.55;q.vy+=pvy*hot*.35}
+      q.vx=(q.vx-q.ox*.05)*.94;q.vy=(q.vy-q.oy*.05)*.94;q.ox+=q.vx;q.oy+=q.vy;
+      const sw=Math.max(0,1-Math.abs(q.x-sweep+q.y*.6)/60),disp=Math.min(1,Math.hypot(q.ox,q.oy)/40);
+      const lit=q.k==='w'||q.k==='wl';c.globalAlpha=Math.min(1,q.a*(RM?1:lit?.55+.45*Math.sin(t*.006+q.p*3):.9+.1*Math.sin(t*.0025+q.p))+sw*.35);
+      c.fillStyle=P[q.k];
+      c.fillRect(Math.round(hx/C)*C,Math.round(hy/C)*C,C-G,C-G)}
+    c.globalAlpha=1}
+  function loop(t){if(vis&&t-last>30){last=t;draw(t)}requestAnimationFrame(loop)}
+  new ResizeObserver(()=>{build();draw(0)}).observe(cv);
+  new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+  dark.addEventListener('change',()=>{P=pal();draw(0)});
+  addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),nx=e.clientX-r.left,ny=e.clientY-r.top;if(mx>-1e3){pvx=pvx*.5+(nx-mx)*.5;pvy=pvy*.5+(ny-my)*.5}mx=nx;my=ny},{passive:true});
+  if(!RM)requestAnimationFrame(loop)}
+banner(document.getElementById('px'),false);
+
+/* pixel snow drifting down in the background, outside the column */
+if(!RM){const cv=document.getElementById('rain'),c=cv.getContext('2d'),D=Math.min(devicePixelRatio||1,2);
+  let W,H,flakes=[],P=pal(),last=0;
+  const size=()=>{W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;c.setTransform(D,0,0,D,0,0)};
+  const spawn=top=>({x:Math.random()*W,y:top?-10:Math.random()*H,s:Math.random()<.25?6:Math.random()<.5?4:3,v:.35+Math.random()*.9,ph:Math.random()*6.28,sw:.3+Math.random()*.8,a:.35+Math.random()*.55});
+  size();addEventListener('resize',size);dark.addEventListener('change',()=>P=pal());
+  const target=()=>Math.round(W*H/16000);
+  let sa=null,nextSanta=3000;const spark=[],U=1;
+  // detailed pixel sprite: Santa with presents in a sleigh, two reindeer (the lead one with a glowing red nose); two gallop frames
+  const SPR=["..........................................................T.T.................T.T...", "..........................................................TTT.T...............TTT.T.", "..............WW...........................................TTTT................TTTT.", ".............WWRRRR........................................bBB.................bBB..", "...............RRRRR......................................BBBKB...............BBBKB.", "..............RRRRRRR.....................................BBBBBb..............BBBBBN", ".............WWWWWWWWW....................................BBBB................BBBB..", "..............SSSSKSSS...................................BBB.................BBB....", "..............SSPSSSSWW......................WBBBBBBBBBBBBBB.....WBBBBBBBBBBBBBB....", "....UUuUU....WWWWWWWWWW.......................BBBBBBBBBBBBBBR.....BBBBBBBBBBBBBBR...", "....UYYYU....WWWWWWWWWW.......................BBBBBBBBBBBBBRYR....BBBBBBBBBBBBBRYR..", "....UUYUU...RWWWWWWWWWR..........yYy..........BBLLLLLLLLLBBR......BBLLLLLLLLLBBR....", "..GGgGGUUu.RRRWWWWWWWRRR..Y.Y.Y.YYYYY.Y.Y.Y.Y.YBYLYLYLYLYBY.Y.Y.Y.YBYLYLYLYLYBY.....", "..GYYYGUYu.RRRRWWWWWRRRRMM......Y...Y..........b.b......b.b........b.b......b.b.....", "..GGYGGUUu.RRRRRRRRRRRRRMM.........yY..........b..b....b..b........b..b....b..b.....", "..GGYGG.KKKKKKKYYKKKKKKKKK........YY...........K..K....K..K........K..K....K..K.....", "rRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRY.................................................", "RRYYYYYYYYYYYYYYYYYYYYYYYYYYYYYRRR..................................................", "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR...................................................", ".rRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR....................................................", "..rrrrrrrrrrrrrrrrrrrrrrrrrrrrr.....................................................", "....K.........................K.....................................................", "YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY................................................"],SPR2={"13": "..GYYYGUYu.RRRRWWWWWRRRRMM......Y...Y...........bb......bb..........bb......bb......", "15": "..GGYGG.KKKKKKKYYKKKKKKKKK........YY..........K....K..K....K......K....K..K....K...."},SCOL={"W": "#ffffff", "w": "#d9dde6", "R": "#d63a32", "r": "#a3241e", "S": "#f2c7a5", "P": "#ef8f8f", "K": "#2a1d17", "Y": "#f0c24a", "y": "#b8861f", "G": "#2f9a5e", "g": "#1f6b42", "U": "#3b7bd4", "u": "#22508f", "M": "#1f6b42", "B": "#8a5a35", "b": "#6b4426", "L": "#c9a27a", "T": "#d9c39a", "N": "#ff3b30"};
+  function drawSanta(X,Y,leg,d){c.globalAlpha=1;const SW=84;
+    for(let y=0;y<SPR.length;y++){const row=leg&&SPR2[y]?SPR2[y]:SPR[y];
+      for(let x=0;x<row.length;x++){const k=row[x];if(k==='.')continue;c.fillStyle=SCOL[k];c.fillRect(X+(d>0?x:SW-1-x)*U,Y+y*U,U,U)}}
+    const nx=X+(d>0?83:0)*U,ny=Y+5*U,gl=.25+.15*Math.sin(performance.now()*.008);c.globalAlpha=gl;c.fillStyle='#ff3b30';c.fillRect(nx-U*2,ny-U*2,U*5,U*5);c.globalAlpha=1}
+  function loop(t){const dt=Math.min(3,(t-last)/16.7||1);last=t;
+    if(!document.hidden){c.clearRect(0,0,W,H);
+      while(flakes.length<target())flakes.push(spawn(flakes.length>0));
+      c.fillStyle=P.snow;
+      for(let i=flakes.length-1;i>=0;i--){const f=flakes[i];f.y+=f.v*dt;const x=f.x+Math.sin(t*.0012*f.sw+f.ph)*14;
+        c.globalAlpha=f.a;c.fillRect(Math.round(x/2)*2,Math.round(f.y/2)*2,f.s,f.s);
+        if(f.s===6){c.globalAlpha=f.a*.5;c.fillRect(Math.round(x/2)*2-3,Math.round(f.y/2)*2+1,12,4);c.fillRect(Math.round(x/2)*2+1,Math.round(f.y/2)*2-3,4,12)}
+        if(f.y>H+12)flakes[i]=spawn(true)}
+      /* a little pixel Santa and sleigh flies across now and then, leaving gold sparkles */
+      if(!sa&&t>nextSanta){const d=Math.random()<.5?1:-1;sa={d,x:d>0?-100:W+100,y:30+Math.random()*H*.7,vy:(Math.random()-.5)*.5,sp:1.1+Math.random()*.9,w:.015+Math.random()*.02,f:0}}
+      if(sa){sa.x+=sa.sp*sa.d*dt;sa.y+=sa.vy*dt;sa.f+=dt;const bob=Math.sin(sa.x*sa.w)*10,X=Math.round(sa.x),Y=Math.round(sa.y+bob);
+        if(sa.f%3<1)spark.push({x:sa.d>0?X:X+84,y:Y+20+Math.random()*4,a:1});
+        drawSanta(X,Y,Math.floor(sa.f/7)%2,sa.d);
+        if(sa.x>W+110||sa.x<-110||sa.y<-40||sa.y>H+40){sa=null;nextSanta=t+7000+Math.random()*9000}}
+      for(let i=spark.length-1;i>=0;i--){const p=spark[i];p.a-=.012*dt;p.y+=.15*dt;if(p.a<=0){spark.splice(i,1);continue}
+        c.globalAlpha=p.a;c.fillStyle=Math.random()<.5?'#f0c24a':'#fff3c4';c.fillRect(Math.round(p.x/2)*2,Math.round(p.y/2)*2,2,2)}
+      c.globalAlpha=1}
+    requestAnimationFrame(loop)}
+  requestAnimationFrame(loop)}
+
+}</script>
+<script src="/share.js" defer></script>
+</body>
+</html>
