@@ -480,8 +480,8 @@ const LEGS={
  b:    ["....JJJJJJ......","....JJJJJ.......",".....jJJJ.......",".....JJJJ.......","....WWWWWW......","....wwwwww......"],
  jump: ["..JJJJ..JJJJ....",".JJJ......JJJ...",".jJJW....WJJj...","..WWW....WWW....","..www....www....","................"]};
 let last='';
-function draw(f){if(f===last)return;last=f;b.clearRect(0,0,16,23);
-  TOP.concat(LEGS[f]).forEach((r,y)=>[...r].forEach((k,x)=>{if(BC[k]){b.fillStyle=BC[k];b.fillRect(x,y+(f==='jump'?0:1),1,1)}}))}
+function draw(f,talk){if(f+talk===last)return;last=f+talk;b.clearRect(0,0,16,23);
+  (talk?TOP.map((r,y)=>y===9?'....sSSKKSs.....':r):TOP).concat(LEGS[f]).forEach((r,y)=>[...r].forEach((k,x)=>{if(BC[k]){b.fillStyle=BC[k];b.fillRect(x,y+(f==='jump'?0:1),1,1)}}))}
 
 /* the gate: a thick arch of chunky stone blocks (lit top-left, shaded bottom-right, dark mortar) around a
    glowing core of green rings that pulse outward; it rises out of the ground and sinks back */
@@ -532,11 +532,15 @@ const cl=t=>Math.max(0,Math.min(1,t)),L=(a,c,t)=>a+(c-a)*t;
      under gravity to the next header, staying on the side he was on. Scrolling back up makes him hop back up.
    - Stack: once he lands there a gate rises beside him, opens, he walks in, and it sinks away.
    One requestAnimationFrame loop does all of it, reading only cached positions and scrollY. */
-const PACE=.55,GRAV=2600,INTRO=2.6,END=3.4;
+const PACE=.55,GRAV=2600,INTRO=2.6,LEAD=1,WAVE=.7,END=3.4+LEAD+WAVE;
+/* portal scene clock: LEAD lets him finish the portal line before the gate opens, WAVE holds him at it to finish his goodbye */
+const scene=t=>{t=Math.max(0,t-LEAD);return t<1.85?t:Math.max(1.85,t-WAVE)};
 const sayEl=document.getElementById('say'),sayTx=sayEl.querySelector('.tx');
 let line='',lineT=0,shown=-1,said={};
 function say(t,key){if(key&&said[key])return;if(key)said[key]=1;line=t;lineT=performance.now();shown=-1;sayTx.textContent='';sayEl.classList.add('on');sayEl.classList.remove('done')}
-function sayTick(now,bx,by){if(!line)return;const n=RM?line.length:Math.min(line.length,Math.floor((now-lineT)/38));
+function sayTick(now,bx,by,op){if(!line)return;
+  if(op<.5){sayEl.classList.remove('on','done');line='';return}
+  const n=RM?line.length:Math.min(line.length,Math.floor((now-lineT)/38));
   if(n!==shown){shown=n;sayTx.textContent=line.slice(0,n);sayEl.classList.toggle('done',n>=line.length)}
   if(now-lineT>line.length*38+2600){sayEl.classList.remove('on','done');line='';return}
   const margin=K.boxLeft,side=margin>=150;sayEl.classList.toggle('side',side);
@@ -571,13 +575,13 @@ function step(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
   const tl=targetLevel(s);
   let f='stand',op=1,sc=1;
   if(phase==='walk'){
-    if(lvl<2&&tl>lvl){phase='fall';fall={from:K.gy[lvl],to:K.gy[lvl+1],v:0}}
-    else if(tl<lvl&&!(lvl===2&&endT>0)){phase='hop';fall={from:K.gy[lvl],to:K.gy[lvl-1],t:0}}
+    if(lvl<2&&tl>lvl){phase='fall';fall={from:K.gy[lvl],to:K.gy[lvl+1],v:0};say('Whoa!')}
+    else if(tl<lvl&&!(lvl===2&&endT>0)){phase='hop';fall={from:K.gy[lvl],to:K.gy[lvl-1],t:0};say(lvl===1?'Back to the projects!':'Wait, I missed something up here.')}
   }
   if(phase==='fall'){fall.v+=GRAV*dt;y+=fall.v*dt;f='jump';
-    if(y>=fall.to){y=fall.to;lvl++;phase='walk';squash=1;say(lvl===1?'Whoa! Experience next. This is where he got his hands dirty.':'His toolkit. Hold on, compiling a portal...');if(lvl===2){landX=x;gateX=Math.round(Math.max(K.left,Math.min(K.right-20,x+(face>0?96:-110))))}}}
+    if(y>=fall.to){y=fall.to;lvl++;phase='walk';squash=1;say(lvl===1?'Experience! This is where he got his hands dirty.':'His toolkit. Hold on, compiling a portal...');if(lvl===2){landX=x;gateX=Math.round(Math.max(K.left,Math.min(K.right-20,x+(face>0?96:-110))))}}}
   else if(phase==='hop'){fall.t+=dt/.5;const t=cl(fall.t);y=L(fall.from,fall.to,t)-Math.sin(Math.PI*t)*40;f='jump';
-    if(t>=1){y=fall.to;lvl--;phase='walk';squash=1;say(lvl===0?'Back to the projects!':'Wait, I missed something up here.')}}
+    if(t>=1){y=fall.to;lvl--;phase='walk';squash=1}}
   // horizontal: follow the scroll-driven target, eased
   if(!(lvl===2&&phase==='walk'&&endT>0)){
     const tg=tri(s*PACE);const k=1-Math.exp(-dt*9);const nx=x+(tg.x-x)*k;
@@ -586,8 +590,9 @@ function step(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
     x=nx}
   // Stack: gate rises beside him, opens, he walks in, it sinks (reverses if you scroll back up)
   let r2=0,o2=0;
-  if(lvl===2&&phase==='walk'){const pT=endT;endT=tl===2?Math.min(END,endT+dt):Math.max(0,endT-dt*2.2);if(pT<1.2&&endT>=1.2)say('See you in the next build!');if(pT>2&&endT<=2&&tl<2)say('Oh, you scrolled back? Hi again!');
-    const T=endT;r2=T<2.7?cl(T/.6):1-cl((T-2.8)/.6);o2=T<2.4?cl((T-.6)/.2):1-cl((T-2.4)/.3);
+  if(lvl===2&&phase==='walk'){const pT=scene(endT);endT=tl===2?Math.min(END,endT+dt):Math.max(0,endT-dt*2.2);const T=scene(endT);
+    if(pT<.8&&T>=.8)say('See you in the next build!');if(pT>2&&T<=2&&tl<2)say('Oh, you scrolled back? Hi again!');
+    r2=T<2.7?cl(T/.6):1-cl((T-2.8)/.6);o2=T<2.4?cl((T-.6)/.2):1-cl((T-2.4)/.3);
     if(T>.8){const w=cl((T-.8)/1);const to=gateX+14;const nx=L(landX,to,w);if(w>0&&w<1){f=Math.floor(nx/7)%2?'a':'b';face=to>landX?1:-1}x=nx}
     if(T>1.9){const e=cl((T-1.9)/.5);op=1-e;sc=1-e*.35;f='stand'}
     g2.style.transform=`translate(${gateX}px,${K.hy[2]-76}px)`}
@@ -596,9 +601,9 @@ function step(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
   const r1=ip<.8?cl(ip/.35):1-cl((ip-.85)/.15),o1=ip<.8?cl((ip-.35)/.15):1-cl((ip-.8)/.08);
   squash=Math.max(0,squash-dt*5);const sy=1-squash*.12,sx=1+squash*.08;
   if(ip>=.82&&!said.hi)say("Hi! I'm Taksh's code buddy. Scroll and I'll show you around.",'hi');
-  if(lvl===0&&ip>=1&&s>140)say('These are his projects. Hover one to peek inside!','proj');
-  sayTick(now,x,y);
-  draw(f);
+  if(lvl===0&&phase==='walk'&&ip>=1&&s>140)say('These are his projects. Hover one to peek inside!','proj');
+  sayTick(now,x,y,op);
+  draw(f,!RM&&!!line&&shown<line.length&&Math.floor(now/110)%2===1);
   bc.style.opacity=op;
   bc.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${(face<0?-1:1)*sc*sx},${sc*sy})`;
   drawGate(g1,introStart?r1:0,o1,now);drawGate(g2,r2,o2,now);
