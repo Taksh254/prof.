@@ -3,6 +3,6 @@
 if (navigator.share && matchMedia('(pointer:coarse)').matches)
   for (const b of document.querySelectorAll('[data-share]')) b.addEventListener('click', e => {
     e.preventDefault();
-    navigator.share({ title: 'Taksh Sehrawat, Developer', url: 'https://www.tsehrawat.in/card' })
+    navigator.share({ title: 'Taksh Sehrawat, Developer', url: 'https://www.tsehrawat.in' })
       .catch(err => { if (err.name !== 'AbortError') location.href = b.href; });
   });
