@@ -437,8 +437,12 @@ const thio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){pixe
    r.addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;if(!raf)raf=requestAnimationFrame(step)});
    r.addEventListener('pointerleave',()=>pk.classList.remove('on'))})}
 
-/* GitHub button: refresh the contribution count live (stays at the last known number if the request fails) */
-fetch('https://github-contributions-api.jogruber.de/v4/Taksh254?y=last').then(r=>r.ok?r.json():null).then(d=>{const n=d&&d.total&&d.total.lastYear;if(typeof n==='number'){document.getElementById('gcount').textContent=n.toLocaleString('en-IN');document.querySelector('.gh').setAttribute('aria-label','GitHub, Taksh254, '+n+' contributions in the last year')}}).catch(()=>{});
+/* GitHub button: live contribution count, rechecked every minute while the page is open and when you come back to the tab.
+   Falls back to a public API, then to the last known number. */
+{const show=n=>{if(typeof n!=='number')throw 0;document.getElementById('gcount').textContent=n.toLocaleString('en-IN');document.querySelector('.gh').setAttribute('aria-label','GitHub, Taksh254, '+n+' contributions in the last year')};
+const get=u=>fetch(u).then(r=>r.ok?r.json():Promise.reject());
+const count=()=>{if(!document.hidden)get('/api/github').then(d=>show(d.total)).catch(()=>get('https://github-contributions-api.jogruber.de/v4/Taksh254?y=last').then(d=>show(d.total.lastYear))).catch(()=>{})};
+count();setInterval(count,60000);document.addEventListener('visibilitychange',count)}
 
 
 /* ---- Scroll buddy ----
