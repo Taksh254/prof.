@@ -41,12 +41,35 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 </head>
 <body>
 <canvas class="rain" id="rain" aria-hidden="true"></canvas>
+<div id="say" class="say" aria-live="polite"><span class="tx"></span><i class="nx" aria-hidden="true"></i></div>
 <div class="dither" aria-hidden="true"></div>
 <div class="rail" aria-hidden="true"></div>
 
 
 <main class="box" id="top">
 <canvas class="px" id="px" aria-hidden="true"></canvas>
+<canvas id="buddy" width="16" height="23" aria-hidden="true"></canvas>
+
+<canvas id="gate1" class="gate" width="30" height="38" aria-hidden="true"></canvas>
+<canvas id="gate2" class="gate" width="30" height="38" aria-hidden="true"></canvas>
+<style>
+/* the scroll buddy: a little pixel coder who drops from the logo and walks the section headers as you scroll */
+#buddy{position:absolute;left:0;top:0;z-index:4;width:32px;height:46px;image-rendering:pixelated;pointer-events:none;transform-origin:50% 100%;will-change:transform}
+/* game-style dialogue bubble: pixel border, typewriter text, blinking next arrow */
+.say{position:absolute;left:0;top:0;z-index:12;width:max-content;max-width:230px;padding:8px 11px 9px;font:500 11.5px/1.45 var(--mono);color:#121318;background:#fdfdf8;
+  border:3px solid #121318;box-shadow:3px 3px 0 #12131855;pointer-events:none;opacity:0;transition:opacity .15s steps(2)}
+.say.on{opacity:1}
+.say::before{content:'';position:absolute;bottom:-12px;left:var(--tx,20px);width:12px;height:9px;background:#121318;clip-path:polygon(0 0,100% 0,100% 34%,67% 34%,67% 67%,34% 67%,34% 100%,0 100%)}
+.say::after{content:'';position:absolute;bottom:-6px;left:calc(var(--tx,20px) + 3px);width:6px;height:6px;background:#fdfdf8;clip-path:polygon(0 0,100% 0,100% 50%,50% 50%,50% 100%,0 100%)}
+.say .nx{display:inline-block;width:6px;height:4px;margin-left:6px;vertical-align:1px;background:#d63a32;clip-path:polygon(0 0,100% 0,50% 100%);opacity:0}
+.say.done .nx{opacity:1;animation:nx .8s steps(1) infinite}
+@keyframes nx{50%{opacity:0}}
+/* side mode: the bubble sits in the margin left of the column, its tail pointing right at him */
+.say.side::before{bottom:auto;left:auto;right:-12px;top:var(--ty,14px);width:9px;height:12px;clip-path:polygon(0 0,100% 0,100% 34%,67% 34%,67% 67%,34% 67%,34% 100%,0 100%);transform:scaleX(1)}
+.say.side::before{clip-path:polygon(0 0,34% 0,34% 34%,67% 34%,67% 67%,100% 67%,100% 100%,0 100%)}
+.say.side::after{bottom:auto;left:auto;right:-6px;top:calc(var(--ty,14px) + 3px);clip-path:polygon(0 0,50% 0,50% 50%,100% 50%,100% 100%,0 100%)}
+.gate{position:absolute;left:0;top:0;z-index:3;width:60px;height:76px;image-rendering:pixelated;pointer-events:none}
+</style>
 <style>
 /* header row sitting on the pixel banner */
 .top{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:28px 20px 18px}
@@ -404,6 +427,170 @@ const thio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){pixe
 
 /* GitHub button: refresh the contribution count live (stays at the last known number if the request fails) */
 fetch('https://github-contributions-api.jogruber.de/v4/Taksh254?y=last').then(r=>r.ok?r.json():null).then(d=>{const n=d&&d.total&&d.total.lastYear;if(typeof n==='number'){document.getElementById('gcount').textContent=n.toLocaleString('en-IN');document.querySelector('.gh').setAttribute('aria-label','GitHub, Taksh254, '+n+' contributions in the last year')}}).catch(()=>{});
+
+
+/* ---- Scroll buddy ----
+   A stone gate rises from the Projects header and a little pixel coder steps out. As you scroll he walks the
+   Projects header left to right, hops down to Experience and walks it, hops down to Stack, where a second gate
+   rises; he walks in and it sinks back into the ground. Scroll position drives everything, so scrolling up
+   plays it backwards. If the page can't scroll (shown full height in a frame), the walk plays on a loop. */
+{
+const box=document.querySelector('.box'),bc=document.getElementById('buddy'),b=bc.getContext('2d');
+const g1=document.getElementById('gate1'),g2=document.getElementById('gate2');
+/* the coder: messy hair, glasses, red headphones, green hoodie with drawstrings, open laptop, jeans, sneakers */
+const BC={h:'#3b2a20',H:'#5a4030',S:'#f2c7a5',s:'#d9a585',K:'#1b1d24',E:'#1b1d24',C:'#9cc6ff',R:'#d63a32',r:'#a3241e',
+  G:'#2f9a5e',g:'#1f6b42',L:'#56cf88',W:'#ffffff',w:'#c9ced8',J:'#2c4a7a',j:'#1e3358',P:'#c0c6d0',p:'#7d8594',B:'#5a9af0',b:'#bfe0ff'};
+const TOP=[
+"....hhHhhhh.....",
+"...hhhhhhhHh....",
+"..hhHhhhhhhhh...",
+"..hhSSSSSSShh...",
+"..RrSSSSSSSSh...",
+"..RrSSEECEECE...",
+"..RrSSECCECCE...",
+"...SSSSSSSSs....",
+"....SSSKKSs.....",
+"....sSSSSSs.....",
+"...GgGSSSGgGG...",
+"..GGGGGGGGGGGG..",
+"..GGGWGGGGWpPPPP",
+"..GSGWGGGGWpBbBP",
+"..GGGGLLLLGpBBBP",
+"...gGGGGGGgSPPPP"];
+const LEGS={
+ stand:["...JJJJJJJJ.....","...JJJ..JJJ.....","...jJJ..JJj.....","...JJJ..JJJ.....","..WWWW..WWWW....","..wwww..wwww...."],
+ a:    ["...JJJJ.JJJJ....","..JJJ....JJJ....",".jJJ......JJj...","JJJ........JJJ..","WWWW.......WWWW.","wwww.......wwww."],
+ b:    ["....JJJJJJ......","....JJJJJ.......",".....jJJJ.......",".....JJJJ.......","....WWWWWW......","....wwwwww......"],
+ jump: ["..JJJJ..JJJJ....",".JJJ......JJJ...",".jJJW....WJJj...","..WWW....WWW....","..www....www....","................"]};
+let last='';
+function draw(f){if(f===last)return;last=f;b.clearRect(0,0,16,23);
+  TOP.concat(LEGS[f]).forEach((r,y)=>[...r].forEach((k,x)=>{if(BC[k]){b.fillStyle=BC[k];b.fillRect(x,y+(f==='jump'?0:1),1,1)}}))}
+
+/* the gate: a thick arch of chunky stone blocks (lit top-left, shaded bottom-right, dark mortar) around a
+   glowing core of green rings that pulse outward; it rises out of the ground and sinks back */
+const GW=30,GH=38,GCX=14.5,GTOP=14;
+const STONE=(()=>{let seed=23;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const outer=(x,y)=>y>=GTOP?x>=0&&x<GW:Math.hypot((x+.5-GCX-.5),(y+.5-GTOP)*1.0)<=15,
+        inner=(x,y)=>y>=GTOP?x>=6&&x<=23:Math.hypot((x+.5-GCX-.5),(y+.5-GTOP)*1.0)<=9;
+  const id=[],kind=[];
+  for(let y=0;y<GH;y++){id.push([]);kind.push([]);for(let x=0;x<GW;x++){
+    let v=-1,k='';
+    if(outer(x,y)&&!inner(x,y)){
+      if(y<GTOP+1){const a=Math.atan2(y+.5-GTOP,x+.5-GCX-.5),seg=Math.floor((a+Math.PI)/(Math.PI/9)),ring=Math.hypot(x+.5-GCX-.5,y+.5-GTOP)>12?1:0;v=1000+seg*2+ring}
+      else{const row=Math.floor((y-GTOP)/4),side=x<15?0:1,col=x<15?(x<3?0:1):(x>26?0:1);const off=row%2;v=side*500+row*4+((col+off)%2)}
+      k='s'}else if(inner(x,y))k='v';
+    id[y].push(v);kind[y].push(k)}}
+  const pal=['#9aa3b2','#868f9e','#767f8e','#8e97a6'],out=[];
+  const shade={};
+  for(let y=0;y<GH;y++){out.push([]);for(let x=0;x<GW;x++){
+    if(kind[y][x]!=='s'){out[y].push(kind[y][x]==='v'?'v':null);continue}
+    const me=id[y][x];if(!(me in shade))shade[me]=pal[Math.floor(rnd()*pal.length)];
+    const up=y>0?id[y-1][x]:-2,dn=y<GH-1?id[y+1][x]:-2,lf=x>0?id[y][x-1]:-2,rt=x<GW-1?id[y][x+1]:-2;
+    let c=shade[me];
+    if(dn!==me||rt!==me)c='#3b4049';                 // mortar / outline
+    else if(up!==me||lf!==me)c='#c3cad6';            // lit edge
+    else if((x+y*3)%11===0)c='#6a7281';              // speckle
+    out[y].push(c)}}
+  return out})();
+function drawGate(cv,rise,open,t){const c=cv.getContext('2d');c.clearRect(0,0,GW,GH+2);if(rise<=0)return;
+  const off=Math.round((1-rise)*GH);
+  // glowing core: concentric rings pulsing outward
+  const ccy=GTOP+10,rings=['#1c5a37','#2a8a52','#3fb86c','#2a8a52','#1c5a37','#56cf88'];
+  for(let y=0;y<GH;y++){const Y=y+off;if(Y>=GH)break;for(let x=0;x<GW;x++){const k=STONE[y][x];if(!k)continue;
+    if(k==='v'){if(open<=0){c.fillStyle='#0b1a14'}else{
+        const d=Math.hypot((x+.5-GCX-.5)/9,(y+.5-ccy)/14),ph=d*7-t*.004;const ri=((Math.floor(ph)%rings.length)+rings.length)%rings.length;
+        c.fillStyle=d<.12?'#9cf0be':rings[ri]}
+      c.globalAlpha=open<=0?1:Math.min(1,.35+open);c.fillRect(x,Y,1,1);c.globalAlpha=1}
+    else{c.fillStyle=k;c.fillRect(x,Y,1,1)}}}
+  // a soft glow spilling onto the ground when open
+  if(open>0&&rise>.9){c.globalAlpha=open*.35;c.fillStyle='#56cf88';c.fillRect(5,GH-1,20,1);c.globalAlpha=open*.15;c.fillRect(2,GH-1,26,1);c.globalAlpha=1}
+  // dust while rising or sinking
+  if(rise<1){c.fillStyle='#9aa3b2';for(let i=0;i<14;i++){c.globalAlpha=(1-rise)*.85;c.fillRect((i*7+Math.floor(t/35))%GW,GH-1-((i*3+Math.floor(t/55))%4),1,1)}c.globalAlpha=1}}
+
+const cl=t=>Math.max(0,Math.min(1,t)),L=(a,c,t)=>a+(c-a)*t;
+/* Motion model
+   - Walking: his x follows the scroll at a calm pace (0.55 px per px scrolled) and bounces off the edges.
+     The shown x eases toward that target every frame, so fast scrolling never makes him jump.
+   - Dropping: when the header he stands on carries him up to the top of the screen, he falls straight down
+     under gravity to the next header, staying on the side he was on. Scrolling back up makes him hop back up.
+   - Stack: once he lands there a gate rises beside him, opens, he walks in, and it sinks away.
+   One requestAnimationFrame loop does all of it, reading only cached positions and scrollY. */
+const PACE=.55,GRAV=2600,INTRO=2.6,END=3.4;
+const sayEl=document.getElementById('say'),sayTx=sayEl.querySelector('.tx');
+let line='',lineT=0,shown=-1,said={};
+function say(t,key){if(key&&said[key])return;if(key)said[key]=1;line=t;lineT=performance.now();shown=-1;sayTx.textContent='';sayEl.classList.add('on');sayEl.classList.remove('done')}
+function sayTick(now,bx,by){if(!line)return;const n=RM?line.length:Math.min(line.length,Math.floor((now-lineT)/38));
+  if(n!==shown){shown=n;sayTx.textContent=line.slice(0,n);sayEl.classList.toggle('done',n>=line.length)}
+  if(now-lineT>line.length*38+2600){sayEl.classList.remove('on','done');line='';return}
+  const margin=K.boxLeft,side=margin>=150;sayEl.classList.toggle('side',side);
+  sayEl.style.maxWidth=(side?Math.min(230,margin-24):230)+'px';
+  const bw=sayEl.offsetWidth,bh=sayEl.offsetHeight,ax=K.boxLeft+bx,ay=K.boxTop+by;
+  if(side){const left=K.boxLeft-bw-14,top=Math.round(ay+6-bh/2);
+    sayEl.style.transform=`translate(${Math.round(left)}px,${top}px)`;sayEl.style.setProperty('--ty',Math.max(6,Math.min(bh-18,ay+14-top))+'px')}
+  else{const cx=ax+16,left=Math.max(K.boxLeft+6,Math.min(K.boxLeft+K.W-bw-6,cx-24));
+    sayEl.style.transform=`translate(${Math.round(left)}px,${Math.round(ay-bh-12)}px)`;sayEl.style.setProperty('--tx',Math.max(8,Math.min(bw-14,cx-left-3))+'px')}}
+let K=null,auto=false,vs=0,introStart=null,lastT=performance.now();
+let lvl=0,phase='walk',x=18,y=0,vy=0,fall=null,endT=0,gateX=0,landX=0,face=1,squash=0,dist=0,autoHold=0;
+function layout(){const br=box.getBoundingClientRect(),boxTop=br.top+scrollY,off=id=>{const r=document.getElementById(id).getBoundingClientRect();return r.top-br.top};
+  const W=br.width,max=document.documentElement.scrollHeight-innerHeight;
+  auto=max<40;
+  K={W,left:14,right:W-50,hy:[off('projects'),off('experience'),off('stack')],boxTop,boxLeft:br.left+scrollX};
+  K.gy=K.hy.map(v=>v-46);
+  g1.style.transform=`translate(6px,${K.hy[0]-76}px)`;
+  if(!y)y=K.gy[0];
+  if(!introStart&&!auto){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!introStart){introStart=performance.now();io.disconnect()}});io.observe(document.getElementById('projects'))}}
+const tri=d=>{const span=K.right-K.left,m=((d%(2*span))+2*span)%(2*span);return m<span?{x:K.left+m,dir:1}:{x:K.right-(m-span),dir:-1}};
+function targetLevel(s){const vp=i=>K.hy[i]+K.boxTop-s;   // header line position on screen
+  return vp(0)>52?0:vp(1)>52?1:2}
+function step(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
+  if(!K){requestAnimationFrame(step);return}
+  // scroll source: the real scroll, or a gentle virtual scroll when the page can't scroll
+  let s;
+  if(auto){if(!introStart)introStart=now;
+    if(lvl===2&&endT>=END){autoHold+=dt;if(autoHold>1.4){autoHold=0;vs=0;lvl=0;phase='walk';endT=0;x=K.left;y=K.gy[0];introStart=now;said={}}}
+    else if((now-introStart)/1000>INTRO)vs+=dt*70;
+    s=vs}else s=scrollY;
+  const ip=RM?1:introStart?cl((now-introStart)/1000/INTRO):0;
+  const tl=targetLevel(s);
+  let f='stand',op=1,sc=1;
+  if(phase==='walk'){
+    if(lvl<2&&tl>lvl){phase='fall';fall={from:K.gy[lvl],to:K.gy[lvl+1],v:0}}
+    else if(tl<lvl&&!(lvl===2&&endT>0)){phase='hop';fall={from:K.gy[lvl],to:K.gy[lvl-1],t:0}}
+  }
+  if(phase==='fall'){fall.v+=GRAV*dt;y+=fall.v*dt;f='jump';
+    if(y>=fall.to){y=fall.to;lvl++;phase='walk';squash=1;say(lvl===1?'Whoa! Experience next. This is where he got his hands dirty.':'His toolkit. Hold on, compiling a portal...');if(lvl===2){landX=x;gateX=Math.round(Math.max(K.left,Math.min(K.right-20,x+(face>0?96:-110))))}}}
+  else if(phase==='hop'){fall.t+=dt/.5;const t=cl(fall.t);y=L(fall.from,fall.to,t)-Math.sin(Math.PI*t)*40;f='jump';
+    if(t>=1){y=fall.to;lvl--;phase='walk';squash=1;say(lvl===0?'Back to the projects!':'Wait, I missed something up here.')}}
+  // horizontal: follow the scroll-driven target, eased
+  if(!(lvl===2&&phase==='walk'&&endT>0)){
+    const tg=tri(s*PACE);const k=1-Math.exp(-dt*9);const nx=x+(tg.x-x)*k;
+    if(Math.abs(nx-x)>.05){face=nx>x?1:-1;dist+=Math.abs(nx-x)}
+    if(phase==='walk'&&Math.abs(tg.x-x)>1.2)f=Math.floor(dist/7)%2?'a':'b';
+    x=nx}
+  // Stack: gate rises beside him, opens, he walks in, it sinks (reverses if you scroll back up)
+  let r2=0,o2=0;
+  if(lvl===2&&phase==='walk'){const pT=endT;endT=tl===2?Math.min(END,endT+dt):Math.max(0,endT-dt*2.2);if(pT<1.2&&endT>=1.2)say('See you in the next build!');if(pT>2&&endT<=2&&tl<2)say('Oh, you scrolled back? Hi again!');
+    const T=endT;r2=T<2.7?cl(T/.6):1-cl((T-2.8)/.6);o2=T<2.4?cl((T-.6)/.2):1-cl((T-2.4)/.3);
+    if(T>.8){const w=cl((T-.8)/1);const to=gateX+14;const nx=L(landX,to,w);if(w>0&&w<1){f=Math.floor(nx/7)%2?'a':'b';face=to>landX?1:-1}x=nx}
+    if(T>1.9){const e=cl((T-1.9)/.5);op=1-e;sc=1-e*.35;f='stand'}
+    g2.style.transform=`translate(${gateX}px,${K.hy[2]-76}px)`}
+  // intro: he steps out of the first gate
+  if(ip<1){const e=cl((ip-.5)/.3);op*=e;if(e<1)sc*=L(.7,1,e)}
+  const r1=ip<.8?cl(ip/.35):1-cl((ip-.85)/.15),o1=ip<.8?cl((ip-.35)/.15):1-cl((ip-.8)/.08);
+  squash=Math.max(0,squash-dt*5);const sy=1-squash*.12,sx=1+squash*.08;
+  if(ip>=.82&&!said.hi)say("Hi! I'm Taksh's code buddy. Scroll and I'll show you around.",'hi');
+  if(lvl===0&&ip>=1&&s>140)say('These are his projects. Hover one to peek inside!','proj');
+  sayTick(now,x,y);
+  draw(f);
+  bc.style.opacity=op;
+  bc.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${(face<0?-1:1)*sc*sx},${sc*sy})`;
+  drawGate(g1,introStart?r1:0,o1,now);drawGate(g2,r2,o2,now);
+  requestAnimationFrame(step)}
+requestAnimationFrame(step);
+addEventListener('resize',layout);new ResizeObserver(layout).observe(box);
+document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{layout();if(phase==='walk')y=K.gy[lvl]}));
+document.fonts&&document.fonts.ready.then(layout);layout();
+}
 
 /* copy email */
 const cp=document.getElementById('cp'),st=document.getElementById('copied');
